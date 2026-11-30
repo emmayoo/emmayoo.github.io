@@ -1,0 +1,21 @@
+title: emmayoo TIL
+description: Today I Learned — 매일 배운 것을 짧게 기록합니다.
+author: emmayoo
+url: "https://emmayoo.github.io"
+baseurl: ""
+lang: ko
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+permalink: /:year/:month/:day/:title/
+timezone: Asia/Seoul
+
+minima:
+  social_links:
+    github: emmayoo
+
+header_pages:
+  - about.md
