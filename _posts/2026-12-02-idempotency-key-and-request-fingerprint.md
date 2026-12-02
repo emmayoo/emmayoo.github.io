@@ -57,6 +57,8 @@ IETF `Idempotency-Key` 헤더 초안(draft-09, 2026-11 기준, 아직 RFC 아님
 
 서버는 키를 무기한 보관하지 않는다. Stripe API v1은 최소 24시간 보관하고 그 뒤로는 지울 수 있다. 지워진 키로 다시 보내면 **새 요청으로 처리된다.** 그래서 Stripe는 재시도를 처음 요청 후 24시간 안으로 제한하라고 한다. 그 뒤에도 결과를 모르겠으면 새 키든 옛 키든 다시 보내지 말고, 조회해서 실제 결과를 확인하라고 한다.
 
+참고로 Stripe API v2는 재시도 방식이 다르다. 같은 키로 30일 안에 다시 보내면 재전송으로 보고, 이미 성공한 작업은 다시 하지 않으며 실패했거나 일부만 된 작업은 다시 실행한다.
+
 오프라인 큐처럼 며칠 뒤에 다시 보낼 수 있는 클라이언트라면 서버의 키 보관 기간을 꼭 확인해야 한다.
 
 ## 서버에서 하나 더: 동시에 같은 키가 오면
@@ -88,6 +90,7 @@ MySQL/MariaDB(InnoDB) 기본 격리 수준인 REPEATABLE READ에서는 **잠금�
 
 - [Idempotent requests - Stripe API](https://docs.stripe.com/api/idempotent_requests)
 - [Idempotency - Stripe 저수준 에러 처리](https://docs.stripe.com/error-low-level)
+- [API v2 overview: Idempotency - Stripe](https://docs.stripe.com/api-v2-overview)
 - [The Idempotency-Key HTTP Header Field (draft-09) - IETF](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/)
 - [REPEATABLE READ - MariaDB](https://mariadb.com/docs/server/reference/sql-statements/transactions/transactions-repeatable-read)
 - [innodb_snapshot_isolation - MariaDB](https://mariadb.com/docs/server/server-usage/storage-engines/innodb/innodb-system-variables)
